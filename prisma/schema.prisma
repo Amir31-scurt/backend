@@ -1,0 +1,94 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  ADMIN
+  CLIENT
+  TAILOR
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  email        String        @unique
+  name         String
+  role         Role          @default(CLIENT)
+  password     String
+  provider     String? // 'local' ou 'google'
+  gender       Gender        @default(OTHER)
+  phoneNumber  String?
+  accessToken  String
+  refreshToken String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  Measurement  Measurement[]
+  Order        Order[]
+}
+
+model Measurement {
+  id     Int  @id @default(autoincrement())
+  user   User @relation(fields: [userId], references: [id])
+  userId Int
+  label     String   @default("Mesure principale")
+
+  // Mesures
+  height   Float?
+  chest    Float?
+  waist    Float?
+  hips     Float?
+  shoulder Float?
+  sleeve   Float?
+  neck     Float?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  Order     Order[]
+}
+
+model Model {
+  id          Int      @id @default(autoincrement())
+  name        String
+  imageUrl    String
+  description String?
+  category    String    // ex: boubou, robe, costume
+  price       Float
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  Order       Order[]
+}
+
+model Order {
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  user        User      @relation(fields: [userId], references: [id])
+
+  modelId     Int?
+  model       Model?    @relation(fields: [modelId], references: [id])
+
+  measurementId Int
+  measurement Measurement @relation(fields: [measurementId], references: [id])
+
+  status      String    @default("VALIDATION_PENDING") // VALIDATION_PENDING, VALIDATED, MODEL_SELECTED, AI_GENERATED, COMPLETED, CANCELLED
+  aiGeneratedImageUrl String?
+  previewImageUrl     String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}

@@ -1,0 +1,21 @@
+-- CreateTable
+CREATE TABLE "Measurement" (
+    "id" SERIAL NOT NULL,
+    "userId" INTEGER NOT NULL,
+    "height" DOUBLE PRECISION NOT NULL,
+    "weight" DOUBLE PRECISION NOT NULL,
+    "chest" DOUBLE PRECISION NOT NULL,
+    "waist" DOUBLE PRECISION NOT NULL,
+    "hips" DOUBLE PRECISION NOT NULL,
+    "shoulder" DOUBLE PRECISION NOT NULL,
+    "sleeve" DOUBLE PRECISION NOT NULL,
+    "inseam" DOUBLE PRECISION NOT NULL,
+    "neck" DOUBLE PRECISION,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Measurement_pkey" PRIMARY KEY ("id")
+);
+
+-- AddForeignKey
+ALTER TABLE "Measurement" ADD CONSTRAINT "Measurement_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
