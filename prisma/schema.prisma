@@ -34,6 +34,7 @@ model User {
   provider     String? // 'local' ou 'google'
   gender       Gender        @default(OTHER)
   phoneNumber  String?
+  isGuest      Boolean?      @default(false)
   accessToken  String
   refreshToken String
   createdAt    DateTime      @default(now())
@@ -86,9 +87,14 @@ model Order {
   measurementId Int
   measurement Measurement @relation(fields: [measurementId], references: [id])
 
+  fabric String?
+  color String?
+  details Json?
+
   status      String    @default("VALIDATION_PENDING") // VALIDATION_PENDING, VALIDATED, MODEL_SELECTED, AI_GENERATED, COMPLETED, CANCELLED
   aiGeneratedImageUrl String?
   previewImageUrl     String?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
+  paymentMethod       String?
 }

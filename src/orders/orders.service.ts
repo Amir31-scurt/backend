@@ -133,6 +133,17 @@ export class OrdersService {
         return updatedOrder;
     }
 
+    async customizeOrder(orderId: number, dto: { fabric: string; color: string; details: any }) {
+        return this.prisma.order.update({
+            where: { id: orderId },
+            data: {
+            fabric: dto.fabric,
+            color: dto.color,
+            details: dto.details, // Ajoute ces champs dans ton modèle Order si besoin
+            },
+        });
+    }
+
     async selectModel(orderId: number, dto: SelectModelDto) {
         const order = await this.prisma.order.findUnique({
             where: { id: orderId },
@@ -224,5 +235,14 @@ export class OrdersService {
         
         // Retourner une URL d'image simulée
         return `https://example.com/ai-generated-${order.id}-${Date.now()}.jpg`;
+    }
+
+    async payOrder(orderId: number, method: string) {
+        // Appelle ici l’API Orange Money ou Wave selon le method
+        // Simule le paiement pour l’instant
+        return this.prisma.order.update({
+            where: { id: orderId },
+            data: { status: 'PAID', paymentMethod: method },
+        });
     }
 }

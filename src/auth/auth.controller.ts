@@ -27,6 +27,21 @@ export class AuthController {
     return this.authService.login(dto);
   }
 
+  @Post('guest')
+  async guestLogin() {
+    return this.authService.createGuest();
+  }
+
+  @Post('otp/send')
+  async sendOtp(@Body('phoneNumber') phoneNumber: string) {
+    return this.authService.sendOtp(phoneNumber);
+  }
+
+  @Post('otp/verify')
+  async verifyOtp(@Body() dto: { phoneNumber: string, code: string }) {
+    return this.authService.verifyOtp(dto.phoneNumber, dto.code);
+  }
+
   @Get('me')
   @UseGuards(AuthGuard('jwt'))
   me(@Request() req) {

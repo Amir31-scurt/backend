@@ -64,6 +64,15 @@ export class OrdersController {
         return this.ordersService.selectModel(+id, selectModelDto);
     }
 
+    @Post(':id/customize')
+    @UseGuards(JwtAuthGuard)
+    async customizeOrder(
+    @Param('id') id: string,
+    @Body() dto: { fabric: string; color: string; details: any }
+    ) {
+        return this.ordersService.customizeOrder(+id, dto);
+    }
+
     @Post(':id/generate-ai')
     @UseGuards(JwtAuthGuard)
     async generateAI(
@@ -80,5 +89,11 @@ export class OrdersController {
             throw new Error('Non autorisé');
         }
         return this.ordersService.generateAI(+id, generateAiDto);
+    }
+
+    @Post(':id/pay')
+    @UseGuards(JwtAuthGuard)
+    async payOrder(@Param('id') id: string, @Body() dto: { method: string }) {
+        return this.ordersService.payOrder(+id, dto.method);
     }
 }
